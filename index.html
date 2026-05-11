@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="在瀏覽器內轉換 Gaussian Splat 檔案，不上傳檔案到伺服器。" />
+    <title>Splat Converter</title>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Local Browser Tool</p>
+        <h1>Splat Converter</h1>
+        <p class="lead">把 PLY、SPZ、SOG 互相轉換。檔案只在你的瀏覽器內處理，不會上傳到伺服器。</p>
+      </section>
+
+      <section class="panel">
+        <label id="dropZone" class="drop-zone" for="fileInput">
+          <input id="fileInput" type="file" accept=".ply,.compressed.ply,.spz,.sog,.splat,.ksplat,application/octet-stream" />
+          <span class="drop-title">選擇或拖曳檔案</span>
+          <span id="fileMeta" class="drop-subtitle">支援 .ply、.compressed.ply、.spz、.sog、.splat、.ksplat</span>
+        </label>
+
+        <div class="grid">
+          <label class="field">
+            <span>輸出格式</span>
+            <select id="formatSelect">
+              <option value="spz4">SPZ 4（推薦）</option>
+              <option value="spz3">SPZ 3（舊 viewer 相容）</option>
+              <option value="ply">PLY</option>
+              <option value="compressed-ply">Compressed PLY</option>
+              <option value="sog">SOG</option>
+              <option value="glb">GLB</option>
+              <option value="csv">CSV</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>輸出檔名</span>
+            <input id="filenameInput" type="text" placeholder="轉換後自動命名" />
+          </label>
+        </div>
+
+        <details class="advanced">
+          <summary>進階選項</summary>
+          <div class="grid">
+            <label class="field">
+              <span>保留比例</span>
+              <input id="keepPercentInput" type="number" min="1" max="100" step="1" value="100" />
+            </label>
+            <label class="field">
+              <span>光照細節</span>
+              <select id="shSelect">
+                <option value="keep">保留原本</option>
+                <option value="0">最低</option>
+                <option value="1">低</option>
+                <option value="2">中</option>
+                <option value="3">高</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>SOG 壓縮品質</span>
+              <input id="iterationsInput" type="number" min="1" max="30" step="1" value="10" />
+            </label>
+          </div>
+        </details>
+
+        <div class="actions">
+          <button id="convertButton" type="button" disabled>轉換並下載</button>
+          <button id="cancelButton" type="button" hidden>取消</button>
+        </div>
+
+        <progress id="progressBar" value="0" max="100" hidden></progress>
+        <pre id="statusBox" aria-live="polite">等待檔案。</pre>
+      </section>
+
+      <section class="notes">
+        <h2>使用說明</h2>
+        <p>小檔案通常可直接在手機或桌機處理。大型場景建議用桌機瀏覽器，因為轉換會吃本機記憶體。</p>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
